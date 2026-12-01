@@ -96,6 +96,7 @@
 	"enableDisableCategories": "분류 활성화/비활성화",
 	"filterToggleTooltip": "이 분류의 필터를 전환하려면 클릭하세요. 여러 분류를 선택할 수 있습니다. 모든 필터를 지우려면 Esc를 누르세요.",
 	"filtersActive": "활성 필터",
+	"hideWikimediaIcons": "문서가 아닌 위키백과 페이지 및 기타 위키백과의 사이트에서 위키미디어 관련 사이트에 연결되는 참조의 아이콘을 숨기기",
 	"hideSocialMediaReliabilityRatings": "평가되지 않은 출판사의 소셜 미디어 링크에 대한 신뢰도 평가 숨기기",
 	"showOtherLanguageReliabilityRatings": "로컬 평가가 가능할 때 다른 언어 위키백과의 신뢰도 평가 표시",
 	"showUnknownLinksIcon": "reflist에 \"알 수 없는 링크\" 아이콘 표시 (먼저 분류를 활성화해야 함)",
