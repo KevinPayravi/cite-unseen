@@ -209,9 +209,6 @@ function submitSuggestionToMeta(sourceUrl, selectedCategories, comment, citation
             let referenceInfo = `* '''URL:''' ${sourceUrl}`;
             if (citationRef && citationRef.coins) {
                 const coins = citationRef.coins;
-                if (coins['rft.title']) {
-                    referenceInfo += `\n* '''Title:''' ${[].concat(coins['rft.title']).join(', ')}`;
-                }
                 if (coins['rft.au']) {
                     referenceInfo += `\n* '''Author(s):''' ${[].concat(coins['rft.au']).join(', ')}`;
                 }
