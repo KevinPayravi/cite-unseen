@@ -175,7 +175,7 @@ test('findReliabilityMatch reports multi when one list rates a source in two tie
 });
 
 test('findReliabilityMatch reports multi when a list split across source pages disagrees', () => {
-    /// Need to account for enNPPSG reliability lists being split between two pages
+    // Need to account for enNPPSG reliability lists being split between two pages
     const coins = createCoins([
         'https://www.example.com/article',
         'https://www.example.org/article'
@@ -271,26 +271,45 @@ test('findReliabilityMatch lets a higher-priority multi rating beat a lower-prio
     ]);
 });
 
-test('findReliabilityMatch lets a higher-priority blanket rule beat a dated rule from another list', () => {
-    /**
-     * Priority comes before specificity.
-     * Undated enRSP rule should beat a dated rule from a lower-priority list.
-     */
-    const coins = createCoins('https://www.example.com/article', { 'rft.date': '2017-09-13' });
+test('findReliabilityMatch lets a rule with conditions beat a higher-priority URL-only rule from another list', () => {
+    const coins = createCoins('https://www.example.com/article', { 'rft.jtitle': 'Example Times' });
     const {
         categorizedRules,
         citeUnseenCategories
     } = createReliabilityFixture();
 
     categorizedRules.enRspGenerallyUnreliable = [{ 'url': 'example.com' }];
-    categorizedRules.enVgsGenerallyReliable = [{ 'url': 'example.com', 'date': '>= 2010, <= 2022' }];
+    categorizedRules.enVgsGenerallyReliable = [{ 'url': 'example.com', 'pub': 'Example Times' }];
+
+    assert.deepEqual(findReliabilityMatches(coins, categorizedRules, citeUnseenCategories), [
+        {
+            type: 'generallyReliable',
+            name: 'enVGS',
+            language: 'en',
+            spec: 0.7
+        }
+    ]);
+});
+
+test('findReliabilityMatch ranks rules with conditions from different lists by priority first', () => {
+    const coins = createCoins('https://www.example.com/article', {
+        'rft.date': '2017-09-13',
+        'rft.au': 'Jane Doe'
+    });
+    const {
+        categorizedRules,
+        citeUnseenCategories
+    } = createReliabilityFixture();
+
+    categorizedRules.enRspGenerallyUnreliable = [{ 'url': 'example.com', 'date': '>= 2010, <= 2022' }];
+    categorizedRules.enVgsGenerallyReliable = [{ 'url': 'example.com', 'author': 'Jane Doe' }];
 
     assert.deepEqual(findReliabilityMatches(coins, categorizedRules, citeUnseenCategories), [
         {
             type: 'generallyUnreliable',
             name: 'enRSP',
             language: 'en',
-            spec: 0
+            spec: 1
         }
     ]);
 });

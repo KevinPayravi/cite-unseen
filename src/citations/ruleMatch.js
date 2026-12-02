@@ -363,15 +363,13 @@ export function matchUrlString(coins, rule) {
 }
 
 /**
- * Find matching reliability categories for a citation, prioritizing current language.
- * Returns one match for current language, or all matches from other languages if none for current language.
- * Reduce each source list's ratings to one verdict.
- * Use 'multi' if rules disagree.
- * Pick the list with the highest priority, then specificity, then checklist order.
+ * Find matching reliability categories for a citation, one per language.
+ * Returns one match for current language, or all matches from other languages if none for current.
+ * Returns all languages if showOtherLanguageReliabilityRatings is on.
  * @param {Object} coins - COinS object
  * @param {Object} filteredCategorizedRules - Filtered rules by category
  * @param {Object} options - Matching context
- * @returns {Array} Array of match objects with type, name, and language
+ * @returns {Array} Array of match objects with type, name, language, and specificity
  */
 export function findReliabilityMatch(coins, filteredCategorizedRules, options) {
     const {
@@ -383,7 +381,7 @@ export function findReliabilityMatch(coins, filteredCategorizedRules, options) {
     } = options;
     const listMatches = new Map(), languageMultiCandidates = {}, languageCache = new Map();
 
-    // Function to extract language from checklist name
+    // Get the language code from checklist name (e.g. enRSP -> en)
     const getLanguage = (checklistName) => {
         let language = languageCache.get(checklistName);
         if (language === undefined) {
@@ -393,12 +391,12 @@ export function findReliabilityMatch(coins, filteredCategorizedRules, options) {
         return language;
     };
 
-    // Function to add match to appropriate collection
+    // Group a match by language
     const addMatch = (collection, language, matchData) => {
         (collection[language] ||= []).push(matchData);
     };
 
-    // Process all checklists to find matches
+    // Collect each list's matching rules
     for (const [checklistType, checklists] of citeUnseenChecklists) {
         for (const [checklistName, checklistID] of checklists) {
             const rules = filteredCategorizedRules[checklistID];
@@ -423,25 +421,25 @@ export function findReliabilityMatch(coins, filteredCategorizedRules, options) {
                         });
                     }
                     listMatches.get(checklistName).matches.push({ type: checklistType, spec: specificity });
-                    if (specificity === 0.0) break;  // No need to check further if matched with no conditions
+                    if (specificity === 0.0) break;  // Skip the tier's remaining rules after a URL-only match
                 } else if (specificity > 0.0 && (matchUrl(coins, rule) || matchUrlString(coins, rule))) {
                     hasConstrainedMatch = true;
                 }
             }
 
-            // Track multi candidates if no direct match but has constrained potential
+            // Rate list as multi when the URL matches only rules whose conditions failed
             if (!hasDirectMatch && hasConstrainedMatch) {
                 addMatch(languageMultiCandidates, language, {
                     type: 'multi',
                     name: checklistName,
                     language: language,
-                    spec: -1.0  // Constrained match takes the least priority
+                    spec: -1.0  // Below any direct match
                 });
             }
         }
     }
 
-    // Reduce source list ratings to one verdict; 'multi' if rules disagree
+    // Reduce each list to one verdict; 'multi' if its most specific rules disagree
     const languageMatches = {};
     for (const [checklistName, { language, priority, matches }] of listMatches) {
         const topSpec = Math.max(...matches.map(m => m.spec));
@@ -455,16 +453,19 @@ export function findReliabilityMatch(coins, filteredCategorizedRules, options) {
         });
     }
 
-    // Pick the best list: priority, then specificity, then checklist order
+    // Pick each language's best list: rule with conditions over URL-only, then priority, specificity, checklist order
     const selectBestMatch = (matches) => {
         return matches.length === 1 ? matches[0] :
             matches.reduce((best, current) => {
+                const currentHasConditions = current.spec > 0.0;
+                const bestHasConditions = best.spec > 0.0;
+                if (currentHasConditions !== bestHasConditions) return currentHasConditions ? current : best;
                 if (current.priority !== best.priority) return current.priority > best.priority ? current : best;
                 return current.spec > best.spec ? current : best;
             });
     };
 
-    // Function to create clean match object
+    // Drop priority from the returned match
     const createCleanMatch = (match) => ({
         type: match.type,
         name: match.name,
@@ -474,14 +475,14 @@ export function findReliabilityMatch(coins, filteredCategorizedRules, options) {
 
     const results = { current: [], other: [] };
 
-    // Process direct matches
+    // Keep the best list per language
     Object.entries(languageMatches).forEach(([language, matches]) => {
         const cleanMatch = createCleanMatch(selectBestMatch(matches));
         const targetArray = language === currentLanguage ? results.current : results.other;
         targetArray.push(cleanMatch);
     });
 
-    // Process multi candidates for languages without direct matches but has constrained potential
+    // Fall back to the first multi candidate for languages with no direct match
     Object.entries(languageMultiCandidates).forEach(([language, multiCandidates]) => {
         if (!languageMatches[language] && multiCandidates.length > 0) {
             const cleanMatch = createCleanMatch(multiCandidates[0]);

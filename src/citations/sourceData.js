@@ -34,7 +34,7 @@ export const categorySourceData = [
 ];
 
 // Wikipedia project pages that classify domains into reliability tiers.
-// Highest priority wins when several lists match (default 0).
+// When several lists match, rules with conditions win, followed by list priority (default 0).
 export const checklistSourceData = [
   {
     id: "enRSP",
