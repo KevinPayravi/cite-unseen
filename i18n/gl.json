@@ -102,6 +102,7 @@
 	"enableDisableCategories": "Activar/Desactivar as categorías",
 	"filterToggleTooltip": "Fai clic para alternar este filtro de categoría. Podes seleccionar varias categorías. Preme «Esc» para borrar todos os filtros.",
 	"filtersActive": "filtros activos",
+	"hideWikimediaIcons": "Agochar as iconas nas referencias que ligan cara a sitios relacionados coa Wikimedia en páxinas da Wikipedia que non son artigos e outros sitios da Wikimedia",
 	"hideSocialMediaReliabilityRatings": "Agochar as cualificacións de fiabilidade das ligazóns de redes sociais de editores sen cualificación",
 	"showOtherLanguageReliabilityRatings": "Mostrar as cualificacións de fiabilidade das wikipedias noutras linguas cando haxa cualificacións locais dispoñibles",
 	"showUnknownLinksIcon": "Mostrar a icona de «ligazóns descoñecidas» na lista de referencias (a categoría debe estar activada primeiro)",
