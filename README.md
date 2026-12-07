@@ -13,7 +13,7 @@ await mw.loader.getScript('//gitlab-content.toolforge.org/kevinpayravi/cite-unse
 
 ## Build Info
 
-- Release: dev-90d3588c
-- Built from commit: 90d3588c88de1e4c512da581ac1a2c5ba2b2a99e
-- Build timestamp: 2026-12-03T12:06:15.440Z
+- Release: dev-5ad4a589
+- Built from commit: 5ad4a5893e83855d6cc3a74a3405c50f832a3f3f
+- Build timestamp: 2026-12-07T12:05:42.277Z
 - Bundled size: 329260 bytes
