@@ -1,8 +1,8 @@
 // Cite Unseen - Bundled Version
 // Maintainers: SuperHamster and SuperGrey
 // Repository: https://gitlab.wikimedia.org/kevinpayravi/cite-unseen
-// Release: dev-649508ae
-// Timestamp: 2026-12-10T12:06:10.210Z
+// Release: dev-f53f1a0e
+// Timestamp: 2026-12-17T12:08:37.927Z
 // <nowiki>
 (() => {
   // cite-unseen-i18n:cite-unseen-i18n-files
