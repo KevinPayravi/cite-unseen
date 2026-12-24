@@ -1,6 +1,7 @@
 {
 	"@metadata": {
 		"authors": [
+			"Cathodography",
 			"Mansil alfalb",
 			"RogueScholar"
 		]
@@ -31,9 +32,9 @@
 	"categoryHints.predatory": "Esta fonte é de uma revista predatória.",
 	"categoryHints.press": "Esta fonte é um comunicado de imprensa.",
 	"categoryHints.satire": "Esta fonte publica conteúdos satíricos ou paródicos.",
-	"categoryHints.social": "Esta fonte é um site de mídia social, possivelmente uma publicação nas redes sociais.",
+	"categoryHints.social": "Esta fonte é um sítio de mídia social, possivelmente uma publicação nas redes sociais.",
 	"categoryHints.sponsored": "Esta fonte contém conteúdo patrocinado ou material promocional.",
-	"categoryHints.tabloids": "Esta fonte é um tablóide ou uma notícia de fofocas.",
+	"categoryHints.tabloids": "Esta fonte é um tabloide ou um órgão de notícias de mexericos.",
 	"categoryHints.tvPrograms": "Esta fonte é um programa de TV ou de rádio. A sua fiabilidade depende do programa individual.",
 	"categoryHints.unknown": "Esta fonte ainda não foi avaliada.",
 	"categoryLabels.academic": "académico",
@@ -74,8 +75,8 @@
 	"categoryLabels.social": "mídia social",
 	"categoryLabels.sponsored": "patrocinado",
 	"categoryLabels.tabloids": {
-		"one": "tablóide",
-		"other": "tablóides"
+		"one": "tabloide",
+		"other": "tabloides"
 	},
 	"categoryLabels.tvPrograms": {
 		"one": "programa de TV",
@@ -102,6 +103,7 @@
 	"enableDisableCategories": "Ativar/Desativar as categorias",
 	"filterToggleTooltip": "Clique para ativar/desativar este filtro de categorias. Pode selecionar várias categorias. A tecla «Esc» limpa todos os filtros.",
 	"filtersActive": "filtros ativos",
+	"hideWikimediaIcons": "Ocultar ícones de referências com ligações para sítios relacionados com a Wikimedia em páginas da Wikipédia que não sejam artigos e noutros sítios da Wikimedia.",
 	"hideSocialMediaReliabilityRatings": "Esconder classificações de fiabilidade para hiperligações de mídia social provenientes de fontes não classificadas",
 	"showOtherLanguageReliabilityRatings": "Mostrar classificações de fiabilidade das Wikipédias noutras línguas quando as classificações locais estão disponíveis",
 	"showUnknownLinksIcon": "Mostrar o ícone de «hiperligações desconhecidas» na lista de referências (a categoria deve ser ativada primeiro)",
