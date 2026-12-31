@@ -128,7 +128,7 @@
 	"showUnknownLinksIcon": "Pokaż ikonę „nieznanych linków” na liście przypisów (jeśli wcześniej włączono tę kategorię)",
 	"ignoreDomainsTabGuidance": "Wpisz niestandardowe domeny do uwzględnienia w każdej kategorii. Źródła z tych domen nie będą oznaczane odpowiednią ikoną kategorii. Wpisz jedną domenę w każdej linii w formacie „przykład.com”.",
 	"invalidDomainFormatMessage": "Wykryto nieprawidłowy format domeny. Domeny powinny być w formacie „nazwa.domena” (np. „przykład.com”):",
-	"loading": "Ładowanie…",
+	"loading": "Wczytywanie…",
 	"local": "lokalne",
 	"localSettingGuidance": "Ustawienia lokalnej wiki mają pierwszeństwo przed ustawieniami globalnymi.",
 	"metaWikiGlobal": "Meta-Wiki (globalne)",
